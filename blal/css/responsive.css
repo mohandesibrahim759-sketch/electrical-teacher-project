@@ -1,0 +1,480 @@
+/* 📱 تصميم متجاوب متكامل لموقع كهربائي */
+
+/* 🔄 إعدادات أساسية للتصميم المتجاوب */
+:root {
+    --mobile-breakpoint: 768px;
+    --tablet-breakpoint: 1024px;
+    --desktop-breakpoint: 1200px;
+}
+
+/* 📱 الهواتف (شاشات أقل من 768px) */
+@media (max-width: 767px) {
+    .container {
+        padding: 0 15px;
+        max-width: 100%;
+    }
+    
+    /* 🔝 الشريط العلوي للهواتف */
+    .header {
+        padding: 10px 0;
+    }
+    
+    .navbar {
+        padding: 0;
+        flex-wrap: wrap;
+    }
+    
+    .logo {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.3rem;
+    }
+    
+    .logo-text span {
+        font-size: 0.8rem;
+    }
+    
+    .logo-img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+    
+    .nav-cta {
+        display: none;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: white;
+        width: 85%;
+        height: calc(100vh - 70px);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 2rem 1rem;
+        transition: var(--transition);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        z-index: 999;
+        border-top: 2px solid var(--secondary);
+    }
+    
+    .nav-menu.active {
+        right: 0;
+    }
+    
+    .nav-link {
+        padding: 15px 20px;
+        margin: 5px 0;
+        text-align: center;
+        border-radius: 10px;
+        font-size: 1.1rem;
+    }
+    
+    /* 🎭 قسم الهيرو للهواتف */
+    .hero {
+        padding: 80px 0 30px;
+        min-height: 70vh;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+        line-height: 1.3;
+        margin-bottom: 1rem;
+    }
+    
+    .hero-description {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .hero-stats {
+        flex-direction: column;
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+        padding: 12px 25px;
+    }
+    
+    /* ⚡ الميزات للهواتف */
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .feature-card {
+        padding: 25px 20px;
+    }
+    
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    /* 🛠️ الخدمات للهواتف */
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .service-card {
+        margin-bottom: 0;
+    }
+    
+    .service-content {
+        padding: 20px;
+    }
+    
+    .service-content h3 {
+        font-size: 1.2rem;
+    }
+    
+    /* 🎨 المعرض للهواتف */
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .gallery-item {
+        height: 250px;
+    }
+    
+    /* 👨‍💼 قسم عني للهواتف */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .about-image img {
+        max-width: 300px;
+        margin: 0 auto;
+        display: block;
+    }
+    
+    .experience-badge {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin: 20px auto 0;
+        display: inline-block;
+    }
+    
+    /* 📞 الاتصال للهواتف */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .contact-method {
+        padding: 20px;
+    }
+    
+    .contact-form-container {
+        padding: 25px 20px;
+    }
+    
+    /* 🗺️ الخريطة للهواتف */
+    .map-container {
+        grid-template-columns: 1fr;
+    }
+    
+    #map {
+        height: 300px;
+    }
+    
+    /* 🔚 الفوتر للهواتف */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    
+    .footer-section {
+        margin-bottom: 2rem;
+    }
+    
+    .footer-logo h3 {
+        font-size: 1.5rem;
+    }
+    
+    /* 📞 الأزرار العائمة للهواتف */
+    .floating-contact {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .floating-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+    
+    /* 🎯 تحسينات إضافية للهواتف */
+    .section-title h2 {
+        font-size: 1.8rem;
+    }
+    
+    .section-title p {
+        font-size: 1rem;
+    }
+    
+    .services-cta {
+        padding: 30px 20px;
+    }
+    
+    .services-cta h3 {
+        font-size: 1.4rem;
+    }
+}
+
+/* 📟 الأجهزة اللوحية (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .container {
+        max-width: 720px;
+        padding: 0 20px;
+    }
+    
+    /* 🔝 الشريط العلوي للوحي */
+    .nav-menu {
+        gap: 1rem;
+    }
+    
+    .nav-link {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    
+    /* 🎭 الهيرو للوحي */
+    .hero-title {
+        font-size: 2.8rem;
+    }
+    
+    .hero-description {
+        font-size: 1.1rem;
+    }
+    
+    /* ⚡ الميزات للوحي */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    /* 🛠️ الخدمات للوحي */
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    /* 🎨 المعرض للوحي */
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    /* 👨‍💼 عني للوحي */
+    .about-grid {
+        gap: 40px;
+    }
+    
+    /* 📞 الاتصال للوحي */
+    .contact-grid {
+        gap: 40px;
+    }
+    
+    /* 🔚 الفوتر للوحي */
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+/* 💻 اللابتوب (1024px - 1199px) */
+@media (min-width: 1024px) and (max-width: 1199px) {
+    .container {
+        max-width: 960px;
+    }
+    
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* 🖥️ الشاشات الكبيرة (1200px فما فوق) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1200px;
+    }
+}
+
+/* 📐 تحسينات للشاشات الصغيرة جداً */
+@media (max-width: 380px) {
+    .hero-title {
+        font-size: 1.7rem;
+    }
+    
+    .logo-text h1 {
+        font-size: 1.1rem;
+    }
+    
+    .feature-card {
+        padding: 20px 15px;
+    }
+    
+    .service-content {
+        padding: 15px;
+    }
+    
+    .gallery-item {
+        height: 200px;
+    }
+    
+    .floating-contact {
+        bottom: 15px;
+        left: 15px;
+    }
+    
+    .floating-btn {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+}
+
+/* 📱 تحسينات للوضع الأفقي في الهواتف */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: 100vh;
+        padding: 70px 0 30px;
+    }
+    
+    .nav-menu {
+        height: calc(100vh - 60px);
+        overflow-y: auto;
+    }
+    
+    .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .hero-stats {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* 🎯 تحسينات للأجهزة التي تدعم اللمس */
+@media (hover: none) and (pointer: coarse) {
+    .nav-link {
+        padding: 12px 20px;
+    }
+    
+    .btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+    
+    .floating-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    /* تحسين قابلية النقر */
+    .service-card,
+    .feature-card,
+    .gallery-item {
+        cursor: default;
+    }
+}
+
+/* 🖨️ تحسينات الطباعة */
+@media print {
+    .header,
+    .floating-contact,
+    .hero-scroll,
+    .menu-toggle,
+    .nav-cta {
+        display: none !important;
+    }
+    
+    .hero {
+        background: white !important;
+        color: black !important;
+        min-height: auto;
+        padding: 50px 0;
+    }
+    
+    .btn {
+        border: 1px solid black;
+        color: black;
+        background: white;
+    }
+    
+    a::after {
+        content: " (" attr(href) ") ";
+    }
+    
+    .container {
+        max-width: 100% !important;
+    }
+}
+
+/* ♿ تحسينات إمكانية الوصول */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 🌙 دعم الوضع الداكن */
+@media (prefers-color-scheme: dark) {
+    /* يمكن إضافة دعم الوضع الداكن هنا إذا لزم الأمر */
+}
+
+/* 📶 تحسين الأداء للشبكات البطيئة */
+@media (prefers-reduced-data: reduce) {
+    .hero {
+        background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+    }
+    
+    .lazy {
+        padding: eager;
+    }
+}
